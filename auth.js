@@ -95,13 +95,33 @@
     if (p.avatar_url?.startsWith('https://'))
       profile.prepend(el('img', { src: p.avatar_url, alt: 'Profile picture', referrerPolicy: 'no-referrer' }));
 
+    const { data: d, error: dashError } = await db.rpc('get_dashboard');
+    let cards;
+    if (dashError || !d) {
+      cards = [card('Dashboard data load nahi hua', 'dashboard.sql check karein aur page refresh karein.')];
+    } else {
+      let left = Math.max(d.monthly_limit - d.used_month, 0);
+      if (d.daily_limit !== null) left = Math.min(left, Math.max(d.daily_limit - d.used_today, 0));
+      const videos = card('My Videos', ...(d.videos.length ? [] : ['Abhi koi video nahi hai.']));
+      d.videos.forEach(v => {
+        const row = el('p', { textContent: v.prompt + ' (' + v.status + ') ' });
+        if (v.video_url?.startsWith('https://'))
+          row.append(el('a', { href: v.video_url, textContent: 'Open', target: '_blank', rel: 'noopener' }));
+        videos.append(row);
+      });
+      cards = [
+        videos,
+        card('My Subscription', d.plan.toUpperCase() + ' plan'),
+        card('Video Credits', 'Abhi available: ' + left,
+          'Is mahine: ' + d.used_month + ' / ' + d.monthly_limit,
+          'Video generation abhi connected nahi hai.')
+      ];
+    }
+
     box.replaceChildren(
       el('h2', { textContent: 'Welcome, ' + (p.full_name || 'Creator') }),
       profile,
-      card('My Videos', 'Abhi koi video nahi hai.'),
-      card('My Subscription', 'Free plan, ₹0'),
-      card('Video Credits', 'Free plan limit: 2 videos per day, maximum 30 per month.',
-        'Video generation abhi connected nahi hai.'),
+      ...cards,
       el('button', { className: 'jbtn', textContent: 'Logout', onclick: () => outBtn.click() })
     );
   }
