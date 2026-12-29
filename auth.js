@@ -114,7 +114,7 @@
         card('My Subscription', d.plan.toUpperCase() + ' plan'),
         card('Video Credits', 'Abhi available: ' + left,
           'Use hue: ' + d.used_month + ' / ' + d.monthly_limit,
-          'Video generation abhi connected nahi hai.')
+          'Video Maker: 8 sec free roz, lambi videos paid plan me.')
       ];
     }
 
@@ -128,11 +128,15 @@
 
   // Nayi pricing
   const plans = [
-    ['One time', '1 video total', '5 seconds', '480p quality'],
-    ['Per month', '6 videos per month', 'Maximum 5 seconds', '480p quality', 'Download videos'],
-    ['Per month', '8 videos per month', 'Maximum 10 seconds', '480p quality', 'Download videos'],
-    ['Per month', '15 videos per month', 'Maximum 10 seconds', '480p quality', 'Download videos']
+    ['Roz', '3 videos per day', 'Maximum 8 seconds', '480p quality'],
+    ['30 din', '3 videos', 'Maximum 1 minute', '480p quality'],
+    ['30 din', '5 videos', 'Maximum 1 minute', '480p quality'],
+    ['30 din', '10 videos', 'Maximum 1 minute', '480p quality']
   ];
+  ['₹0', '₹199', '₹299', '₹499'].forEach((price, i) => {
+    const tag = document.querySelectorAll('#pricing .plan .price')[i];
+    if (tag) tag.textContent = price;
+  });
   document.querySelectorAll('#pricing .plan').forEach((plan, i) => {
     if (!plans[i]) return;
     const [period, ...items] = plans[i];
