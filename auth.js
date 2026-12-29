@@ -113,7 +113,7 @@
         videos,
         card('My Subscription', d.plan.toUpperCase() + ' plan'),
         card('Video Credits', 'Abhi available: ' + left,
-          'Is mahine: ' + d.used_month + ' / ' + d.monthly_limit,
+          'Use hue: ' + d.used_month + ' / ' + d.monthly_limit,
           'Video generation abhi connected nahi hai.')
       ];
     }
@@ -125,6 +125,23 @@
       el('button', { className: 'jbtn', textContent: 'Logout', onclick: () => outBtn.click() })
     );
   }
+
+  // Nayi pricing
+  const plans = [
+    ['One time', '1 video total', '5 seconds', '480p quality'],
+    ['Per month', '6 videos per month', 'Maximum 5 seconds', '480p quality', 'Download videos'],
+    ['Per month', '8 videos per month', 'Maximum 10 seconds', '480p quality', 'Download videos'],
+    ['Per month', '15 videos per month', 'Maximum 10 seconds', '480p quality', 'Download videos']
+  ];
+  document.querySelectorAll('#pricing .plan').forEach((plan, i) => {
+    if (!plans[i]) return;
+    const [period, ...items] = plans[i];
+    plan.querySelector('.price + p').textContent = period;
+    plan.querySelector('ul').replaceChildren(...items.map(t => el('li', { textContent: t })));
+  });
+  document.querySelectorAll('option').forEach(o => {
+    if (/^\s*(15|30) Seconds/i.test(o.textContent)) o.remove();
+  });
 
   setNav(false);
   db.auth.onAuthStateChange((event, session) => {
