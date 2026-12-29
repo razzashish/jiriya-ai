@@ -163,3 +163,5 @@
   const freeBtn = document.querySelector('#pricing .plan button');
   if (freeBtn) freeBtn.onclick = () => shownId ? location.hash = 'account' : login();
 })();
+
+document.body.append(Object.assign(document.createElement('script'), { src: 'video.js' }));
